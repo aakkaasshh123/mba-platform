@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+body {
+  background-color: #f7f5ef;
+  color: #14213d;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c89b3c;
+  outline-offset: 2px;
+}
+
+/* Signature element: the "ledger card" used for resources & subjects.
+   Punched double-notch at the top like a library index card. */
+.ledger-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+}
+
+.ledger-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f7f5ef;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+}
+
+.ledger-card::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f7f5ef;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Folder tabs — the Placement AI sub-navigation, shaped like real
+   manila folder tabs to match the ledger-card / index-card motif. */
+.folder-tab {
+  position: relative;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+}
+
+.folder-tab.is-active {
+  box-shadow: 0 -2px 0 0 #c89b3c inset;
+}
+
+.folder-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #f7f5ef;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle lift + shadow easing used across every card in the app —
+   centralised here so the feel stays consistent as pages are added. */
+.ledger-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ledger-card:hover {
+  box-shadow: 0 8px 24px -12px rgba(20, 33, 61, 0.25);
+}
+
+/* Soft glow ring on primary gold buttons for a more premium feel */
+.btn-gold {
+  background: linear-gradient(180deg, #d9ae54 0%, #c89b3c 100%);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.25) inset, 0 4px 12px -4px rgba(200, 155, 60, 0.55);
+}
+.btn-gold:hover {
+  background: linear-gradient(180deg, #e0be6b 0%, #d9ae54 100%);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.3) inset, 0 6px 16px -4px rgba(200, 155, 60, 0.65);
+}
